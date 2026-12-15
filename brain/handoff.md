@@ -1,71 +1,40 @@
-# Naru 실습 인계
+# 인계
 
-갱신: 2026-12-08 / 저장소: `C:\Users\A13582\Documents\GitHub\naru`
+갱신: 2026-12-15 / 저장소: `C:\Users\A13582\Documents\GitHub\naru`
+(fork 42dot-bongjun-hur/naru, 원본 bjnhur/naru)
 
-## 목표와 진행 상태
+## 현재 상태
 
-- 주목표는 에이전트 활용 연습과 다른 프로젝트로 옮길 기반 파일 및 절차 구축이다.
-- 예제는 Markdown → Git → 정적 사이트 흐름의 팀 에이전트 프롬프트 라이브러리다.
-- 사용자 검수: 1단계, 2-1부터 2-6 및 하위 호환성 검토 스킬의 3-1부터 3-3까지 통과.
-- 사용자 검수: 4-1과 4-2도 통과. 4-3 기준선 8/8과 대표 판정도 사용자 통과. 4-4 최종 검증 4/4도 사용자 통과. 5단계도 사용자 통과. A-1 통합 요구사항도 사용자 통과. 이번 사용자 요청으로 A-3~A-4를 자동 진행해 구현 / 자체 검토 / 인계를 마쳤다. 후속 조사에서 일시적인 Windows 접근 거부를 포착해 제한된 재시도로 보완했으며 최신 전체 93개 검사가 모두 통과했다.
-  최신 후속 결과는 brain/runs/012-windows-output-swap.md를 읽는다. 기능 구현 근거는 brain/runs/011-copy-youtube-implementation.md와 brain/reviews/003-copy-youtube-compatibility.md다. 요구사항은 briefs/014~015, 계획과 실행 프롬프트는 briefs/016~017에 있다.
-  최종 스킬 고정 후 별도 확인용을 개봉해 검증했다. 이 4개는 사용 완료이며 향후 비공개 시험으로 재사용하지 않는다.
+- fork main은 5fbadf7이다. 아래 작업 트리 변경은 커밋하지 않았다. 시작할 때 `git status`로 확인하고 보존한다.
+- fork 미리보기 https://42dot-bongjun-hur.github.io/naru/ 는 fork main push마다 `examples/prompt-library`를
+  배포한다(Pages Source GitHub Actions, 저장소 변수 `NARU_PAGES_SITE`). 변수를 지우면 배포를 건너뛴다.
+- 원본 PR bjnhur/naru#3은 fork main을 head로 쓴다(프롬프트 예제, 검색, 복사 버튼, YouTube 카드).
+- Pages 표준은 원본 main 기반 브랜치 feat/pages-deploy-standard(2870549, 작업 트리 `..\naru-pages`)에 있고
+  원본 PR은 열지 않았다. 필요 없어지면 `git worktree remove ..\naru-pages`로 정리한다.
 
-## 결정과 필수 원칙
+## 커밋하지 않은 변경
 
-- 에이전트가 초안을 만들고 사용자가 단계별 검수한다. 매 작업 전 TODO, 실제 지시
-  프롬프트, 기대 결과와 검수 기준을 먼저 보여주고 진행 중 검증 결과를 알려준다.
-- 콘텐츠 형식과 프레임워크 개선, 효율적인 문법 확장과 라이브러리 활용은 적극 판단한다.
-  기존 메타헤더 / 문법 / 설정 / 템플릿 / URL의 하위 호환성이 필수이며 원본 변환을 강요하지 않는다.
-- 새 필드는 선택 항목과 호환 기본값을 쓴다. 불필요한 확인 요청 없이 범위 안에서 진행한다.
-- 한국어로 안내하고 항목 구분에 가운데 점을 쓰지 않는다. 커밋 / 푸시 / 배포는 별도 요청을 따른다.
+1. 기본 테마 개편: `src/naru/defaults/`의 naru.css, search.css, youtube.css, `src/naru/theme.py`의
+   `DEFAULT_TOKENS`, `examples/prompt-library/assets/copy-code.css`, `docs/themes.md`, `tests/test_build_config.py`.
+   - 근거: basic, prompt, casper 예제와 테마 설정이 없는 basic 사본을 변경 전후로 빌드해 비교했다.
+     CSS 파일만 달랐고 HTML은 `?v=` 해시와 base URL을 빼면 같았다. Ruff와 unittest 93개가 통과했다.
+     Edge로 데스크톱과 모바일 화면을 확인했다.
+2. 작업 절차 정리: `AGENTS.md`, `brain/`, `taste.md`를 줄이고 과거 기록을 지웠다. 이유와 복구 방법은
+   [결정](decisions.md)의 2026-12-15 항목에 있다.
 
-## 완료한 일과 검증 근거
+## 남은 판단
 
-- `examples/prompt-library/`: 요구사항 / 계획 / 실행 / 검토 / 인계 프롬프트 5개와 기본 검색.
-- `search: true`인 사이트만 검색을 생성한다. 기본값 false로 기존 경로를 보존한다.
-  제목과 본문 연속 문자열 검색, NFC 정규화와 영문 대소문자 무시를 지원한다.
-- F1 해결: 검색이 꺼지면 미사용 검색 템플릿을 자동 검사 시작 목록에서만 제외한다.
-  검색 활성화 및 명시적 참조 검사와 오류 시 이전 출력 보존은 유지한다.
-- 최신 실행: Windows 교체 오류 회귀 6개와 Ruff 통과. 진단용 rename 계측 없이 전체 93개 검사가 한 번에 모두 통과했다. 이전 87개 오류 기록은 이력으로 유지한다.
-- 기존 기본 / Casper 출력은 기본 및 /team 모두 원본과 동일하다. 기존 5개 프롬프트와 검색 항목 5개도 유지한다. 자세한 근거는 최신 실행 기록을 따른다.
-- 작업 트리에 수정 / 새 파일이 남아 있으며 커밋하지 않았다. Git 상태를 먼저 확인하고 보존한다.
+- 커밋과 push 여부. fork main에 push하면 미리보기가 새 테마로 다시 배포되고 bjnhur/naru#3에도 들어간다.
+- 원본 기여 방식. Pages 표준과 테마 개편은 각각 원본 main 기반 브랜치로 따로 PR을 여는 편이 검토하기 쉽다.
+  `brain/`, `taste.md` 같은 개발 기록은 원본 PR에 넣지 않는다.
+- Pages 표준 미검증: 원본 저장소에서의 실제 실행, 다른 저장소에서
+  `bjnhur/naru/.github/workflows/pages.yml@ref` 호출과 PyPI 설치 경로.
+- 테마 미검증: Edge 외 브라우저. 다크 모드는 없다.
+- 구형 메타 필드(desc, date, keywords, last_checked, updated_note)는 지금도 거절한다. 실제 과거 자료에 대한 영향은 미확인이다.
+- 후보(필요성 미확인): 태그로 프롬프트 좁혀 보기, 다크 모드.
 
-## 읽을 파일과 실행 조건
+## 실행
 
-- 순서: `AGENTS.md` → 이 파일 → `brain/practice-todo.md` → `brain/projects/team-docs.md`.
-- 상세 근거: `briefs/002-agent-task.md`(R1~R8), `brain/decisions.md`, `brain/workflow.md`,
-  `brain/runs/002-team-docs.md`, `brain/reviews/002-review.md`(후반이 최신), `CONTRIBUTING.md`.
-- 원래 명령: `python -m naru check --site-root examples/prompt-library`,
-  `python -m naru serve --site-root examples/prompt-library --port 8765`.
-- Windows 샌드박스에서 Python 3.13 mkdir(0700) 권한 오류를 재현했다. TEMP 변경은 해결하지 못했다.
-  검증은 저장소 밖 `C:\Users\A13582\Documents\Codex\2026-12-07\dl-x20\work\naru-stage24\env`를
-  PYTHONUSERBASE로 지정해 신규 임시 폴더 권한만 보정했다. 제품 코드에 우회는 없다.
-- 보정 코드와 로그는 위 work/naru-stage24 및 인접 work/naru-stage25에 있다. 환경을 먼저
-  확인하고 보정을 무조건 복사하지 않는다. PowerShell 리다이렉션 실패는 Python 파일 출력으로 대체했다.
-- Python 3.11, 외부의 모든 과거 자료와 다른 모델 / 사람의 독립 검토는 미검증이다. 기존에 거절하던 구형
-  메타 필드 복원은 하지 않았다. 과거 미리보기 서버의 실행 지속 여부도 새로 확인한다.
-
-## 최종 스킬 평가
-
-- 개선용 8/8 사용자 수락. 별도 확인용 4/4 완료, 4-4 사용자 통과.
-- final-v1 스킬 SHA-256: 567cc3553f120734a44234479ca983ddfb3751b2a9e29b9fb59dc568cf16f4ee
-- 스킬 내용 변경과 전역 설치 없음. 별도 확인용은 이미 사용했으므로 새 시험으로 재사용하지 않는다.
-- 5단계는 2026-12-08 사용자 통과. 6~7단계와 다른 프로젝트 시작용 템플릿은 아직 완료하지 않았다.
-
-## 다음 기능 작업
-
-- 사용자가 프롬프트 코드 블록 복사 버튼을 다음 기능으로 선택했다.
-- taste.md에 정확한 복사 문자열 / 블록별 동작 / 실패 안내 / 기존 자료 보존 기준의 초안을 담았다.
-- A-1은 유튜브 보완과 썸네일을 포함하도록 확장했다. 통합 요구사항은 A-1 사용자 통과. A-2 계획은 briefs/016-copy-youtube-plan.md, 실행 프롬프트는 briefs/017-copy-youtube-execution-prompt.md다. 사용자가 자동 진행을 승인해 구현 / 검증 / 자체 호환성 검토와 필요한 수정을 마쳤다. 최종 사용자 수락과 커밋 / 배포는 하지 않았다.
-- 6~7단계는 신규 기능 개발의 선행 조건이 아니다. 필요한 기능 작업에서 따로 범위를 정해 연습한다.
-- 현재 채팅의 세부 기록만으로 새 기능을 확정 구현하지 말고 briefs/016-copy-youtube-plan.md와 briefs/017-copy-youtube-execution-prompt.md부터 읽는다.
-
-## 현재 기능 사용과 이어가기
-
-- 예제 문서에 코드 복사 버튼을 제공한다. 새 선택 문법은 [YouTube 썸네일: 제목](실제_영상_URL)이다.
-- 기존 YouTube 미리보기: 문법과 일반 링크는 유지한다. 썸네일 / 재생 실패 시 원래 링크를 사용한다.
-- 실제 두 코드 블록 붙여넣기 일치와 90초 시작 전달 후 영상 재생을 확인했다.
-- 검증용 미리보기: http://127.0.0.1:8878/team/posts/media-demo/ (별도 fixture, 저장소 콘텐츠를 바꾸지 않음).
-- 서버가 꺼졌다면 채팅 작업 공간에서 python work/naru-auto/serve.py로 다시 연다.
-- 다음 작업에서는 최신 93개 검사 결과와 현재 Git 상태를 먼저 확인한다. Windows 일시 오류는 최대 4회 / 추가 대기 합계 160ms로 처리하며 영구 오류와 rollback은 유지한다. 고정 스킬 / 평가 정답은 그대로다.
+- 검증: `python -m ruff check src tests`, `python -m unittest discover -s tests -v`
+  (설치 없이 돌릴 때는 `$env:PYTHONPATH="$PWD\src"`).
+- 미리보기: `python -m naru serve --site-root examples/prompt-library --port 8765`

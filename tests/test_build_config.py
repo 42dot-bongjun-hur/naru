@@ -154,7 +154,7 @@ class BuildConfigurationTests(unittest.TestCase):
         )
         self.assertEqual(main(args), 0)
         reset = (output / "assets" / "naru-theme.css").read_text(encoding="utf-8")
-        self.assertIn("--naru-accent-color: #2459a6;", reset)
+        self.assertIn("--naru-accent-color: #4f46e5;", reset)
         self.assertNotIn("site%20style.css", (output / "index.html").read_text("utf-8"))
 
     def test_check_validates_without_changing_site_output(self) -> None:

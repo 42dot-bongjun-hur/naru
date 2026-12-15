@@ -4,14 +4,14 @@ import re
 from pathlib import Path, PurePosixPath
 
 DEFAULT_TOKENS = {
-    "accent_color": "#2459a6",
-    "accent_hover": "#173d78",
-    "background": "#f5f7fa",
+    "accent_color": "#4f46e5",
+    "accent_hover": "#4338ca",
+    "background": "#fafafa",
     "surface": "#ffffff",
-    "text_color": "#202b3a",
-    "muted_color": "#647084",
-    "border_color": "#dce2ea",
-    "code_background": "#edf1f6",
+    "text_color": "#18181b",
+    "muted_color": "#6b6b74",
+    "border_color": "#e4e4e7",
+    "code_background": "#f4f4f5",
     "font_family": (
         'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
     ),

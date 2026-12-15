@@ -17,7 +17,7 @@ theme:
   content_width: 60rem
 ```
 
-`default`는 기존 파란색 링크와 56rem 본문 폭을 유지합니다. `docs`는 밝은
+`default`는 인디고 강조색과 중성 회색 배경, 56rem 본문 폭을 사용합니다. `docs`는 밝은
 중성 배경과 청록색 링크, 64rem 본문 폭을 제공합니다. 두 프리셋은 같은
 HTML 구조와 토큰을 사용하며, 명시한 값이 프리셋보다 우선합니다.
 본문 폭은 최댓값이며 모바일에서는 화면에 맞춰 줄어듭니다.
@@ -35,14 +35,14 @@ Ghost의 Casper를 시각적으로 참고해 새로 작성한 Naru 예제이며,
 
 | 설정 | 역할 | 기본값 (`default`) |
 | --- | --- | --- |
-| `accent_color` | 링크, 강조, 키보드 포커스 | `#2459a6` |
-| `accent_hover` | 링크를 가리킬 때의 색 | `#173d78` |
-| `background` | 페이지 배경 | `#f5f7fa` |
+| `accent_color` | 링크, 강조, 키보드 포커스 | `#4f46e5` |
+| `accent_hover` | 링크를 가리킬 때의 색 | `#4338ca` |
+| `background` | 페이지 배경 | `#fafafa` |
 | `surface` | 본문과 항목 배경 | `#ffffff` |
-| `text_color` | 본문 글자 | `#202b3a` |
-| `muted_color` | 설명, 날짜, 푸터 | `#647084` |
-| `border_color` | 구분선, 표와 항목 테두리 | `#dce2ea` |
-| `code_background` | 코드와 보조 요소 배경 | `#edf1f6` |
+| `text_color` | 본문 글자 | `#18181b` |
+| `muted_color` | 설명, 날짜, 푸터 | `#6b6b74` |
+| `border_color` | 구분선, 표와 항목 테두리 | `#e4e4e7` |
+| `code_background` | 코드와 보조 요소 배경 | `#f4f4f5` |
 | `font_family` | 본문 글꼴 | 시스템 글꼴 목록 |
 | `mono_font_family` | 코드 글꼴 | `ui-monospace, "Cascadia Code", Consolas, monospace` |
 | `content_width` | 본문 최대 폭 | `56rem` |
@@ -50,6 +50,19 @@ Ghost의 Casper를 시각적으로 참고해 새로 작성한 Naru 예제이며,
 본문 폭에는 양수와 `rem`, `px`, `ch` 단위를 사용합니다. 알 수 없는 프리셋과
 토큰, 잘못된 CSS 값은 설정 오류입니다. 색 조합을 바꿀 때는 본문·링크·배경의
 명도 대비도 함께 확인하세요. 강조색과 hover 색은 별도 토큰입니다.
+
+0.2.1까지의 파란색 기본 색상을 유지하려면 토큰을 명시하세요.
+
+```yaml
+theme:
+  accent_color: "#2459a6"
+  accent_hover: "#173d78"
+  background: "#f5f7fa"
+  text_color: "#202b3a"
+  muted_color: "#647084"
+  border_color: "#dce2ea"
+  code_background: "#edf1f6"
+```
 
 ## 사용자 CSS
 

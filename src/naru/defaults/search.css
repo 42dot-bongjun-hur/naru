@@ -1,23 +1,51 @@
+#search-form > label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
 .search-controls { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
 .search-controls input {
   flex: 1;
   min-width: 0;
-  padding: 0.75rem;
+  padding: 0.75rem 1rem;
   border: 1px solid var(--naru-border-color);
-  border-radius: 0.4rem;
+  border-radius: 0.75rem;
   background: var(--naru-surface);
   color: var(--naru-text-color);
   font: inherit;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.search-controls input:focus-visible {
+  border-color: var(--naru-accent-color);
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 3px var(--naru-accent-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--naru-accent-color) 25%, transparent);
 }
 .search-controls button {
-  padding: 0.6rem 1rem;
+  padding: 0.75rem 1.25rem;
   border: 1px solid var(--naru-accent-color);
-  border-radius: 0.4rem;
+  border-radius: 0.75rem;
   background: var(--naru-accent-color);
   color: white;
   font: inherit;
+  font-weight: 600;
   cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
 }
-.search-controls :focus-visible { outline: 2px solid var(--naru-accent-color); outline-offset: 3px; }
-.search-results { padding-left: 1.5rem; }
-.search-results li { padding: 0.5rem 0; overflow-wrap: anywhere; }
+.search-controls button:hover { border-color: var(--naru-accent-hover); background: var(--naru-accent-hover); }
+.search-controls button:focus-visible { outline: 2px solid var(--naru-accent-color); outline-offset: 3px; }
+#search-status { color: var(--naru-muted-color); font-size: 0.875rem; }
+.search-results { display: grid; gap: 0.5rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.search-results li { margin: 0; padding: 0; overflow-wrap: anywhere; }
+.search-results a {
+  display: block;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--naru-border-color);
+  border-radius: 0.75rem;
+  color: var(--naru-text-color);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+.search-results a:hover { border-color: var(--naru-accent-color); color: var(--naru-accent-color); }

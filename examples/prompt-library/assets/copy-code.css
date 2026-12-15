@@ -1,4 +1,15 @@
 .copy-code-controls { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin-top: 1rem; }
-.copy-code-controls button { cursor: pointer; padding: .4rem .7rem; }
+.copy-code-controls button {
+  cursor: pointer;
+  padding: .35rem .85rem;
+  border: 1px solid var(--naru-border-color);
+  border-radius: 999px;
+  background: var(--naru-surface);
+  color: var(--naru-text-color);
+  font: inherit;
+  font-size: .8125rem;
+  font-weight: 600;
+}
+.copy-code-controls button:hover { border-color: var(--naru-accent-color); color: var(--naru-accent-color); }
 .copy-code-controls button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-.copy-code-controls [role="status"] { font-size: .9rem; }
+.copy-code-controls [role="status"] { color: var(--naru-muted-color); font-size: .8125rem; }
