@@ -339,6 +339,8 @@ th, td {
   text-align: left;
   vertical-align: top;
   border-bottom: 1px solid var(--naru-border-color);
+  /* anywhere would shrink short Korean columns to one syllable; the table scrolls instead */
+  overflow-wrap: break-word;
 }
 
 th {

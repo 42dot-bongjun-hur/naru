@@ -1,7 +1,8 @@
 # 팀 프롬프트 라이브러리
 
-Markdown과 Git으로 에이전트 프롬프트를 관리하고 공유하는 예제입니다.
+Markdown과 Git으로 에이전트 작업 틀과 프롬프트를 관리하고 공유하는 예제입니다.
 실제 조직의 규정이 아닌, 작업에 맞게 수정해 사용할 시작용 예시입니다.
+웹 프론트엔드뿐 아니라 백엔드, 펌웨어, 데이터 작업에도 같은 틀을 쓰는 방법을 함께 담았습니다.
 
 ## 실행
 
@@ -20,6 +21,13 @@ python -m naru serve --site-root examples/prompt-library --port 8000
 
 ## 사용과 문서 추가
 
+처음이라면 가이드 분류에서 시작합니다.
+
+- [공통 작업 틀](content/posts/guide/project-framework.md): 정리 → 실행 → 보고와 도메인별로 바꿔 끼울 부분
+- [기억 파일 템플릿](content/posts/guide/project-memory-files.md): 지침, 판단 기준, 인계, 결정 파일
+- [펌웨어 적용 가이드](content/posts/guide/firmware-guide.md): 검증 사다리와 하드웨어 행동의 경계
+- [작업 인사이트](content/posts/guide/lessons-learned.md): 절차를 줄이며 배운 점
+
 준비 / 실행 / 검토 분류 또는 검색에서 프롬프트를 선택합니다.
 사용 시점과 필요한 입력을 읽고 코드 블록의 본문을 복사해 사용합니다.
 문서 본문의 각 코드 블록에는 JavaScript가 켜져 있으면 `코드 복사` 버튼이 나타납니다.
@@ -28,9 +36,12 @@ python -m naru serve --site-root examples/prompt-library --port 8000
 기본 예시로 요구사항 정리, 작업 계획, 실행 지시, 결과 검토, 작업 인계가 있습니다.
 모든 단계를 거칠 필요 없이 아래처럼 필요한 작업만 골라 사용할 수도 있습니다.
 
-- 준비: [포크 동기화 점검](content/posts/preparation/fork-sync.md)
-- 실행: [테마 화면 개선](content/posts/execution/theme-refinement.md)
-- 검토: [GitHub Pages 배포 확인](content/posts/review/pages-preview.md)
+- 준비: [포크 동기화 점검](content/posts/preparation/fork-sync.md),
+  [버그 재현과 원인 좁히기](content/posts/preparation/bug-reproduction.md)
+- 실행: [테마 화면 개선](content/posts/execution/theme-refinement.md),
+  [펌웨어 변경 실행](content/posts/execution/firmware-change.md)
+- 검토: [GitHub Pages 배포 확인](content/posts/review/pages-preview.md),
+  [펌웨어 변경 검토](content/posts/review/firmware-review.md)
 
 각 Markdown에는 기존 Naru 메타헤더를 그대로 사용하며,
 목적, 사용 시점, 필요한 입력, 프롬프트 본문, 기대 결과, 검수 기준은 본문에 적습니다.
