@@ -47,8 +47,17 @@ export function initializeSearch(root) {
     }
   }
 
+  const query = new URLSearchParams(root.location?.search).get("q");
+  if (query !== null) input.value = query;
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
+    if (root.defaultView) {
+      const url = new URL(root.location.href);
+      if (input.value.trim()) url.searchParams.set("q", input.value);
+      else url.searchParams.delete("q");
+      root.defaultView.history.replaceState(null, "", url);
+    }
     updateResults();
   });
   input.addEventListener("input", updateResults);

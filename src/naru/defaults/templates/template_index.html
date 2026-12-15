@@ -3,9 +3,30 @@
 <head>{{ HEAD_HTML }}</head>
 <body>
   {{ NAV_HTML }}
-  <main>
+  <main class="naru-home" data-preset="{{ site.theme.preset }}">
     <h1>{{ SLOGAN_EN_PLAIN }}</h1>
     <p>{{ SLOGAN_KO }}</p>
+    <svg class="home-art" aria-hidden="true" width="0" height="0" viewBox="0 0 320 180" fill="currentColor">
+      {% if site.theme.preset == "docs" %}
+      <g stroke="currentColor" stroke-linejoin="round" stroke-width="1.4">
+        <path d="M47 107 147 51 276 103 176 161Z" fill-opacity=".12" stroke-dasharray="3 5"/>
+        <path d="M47 94 147 38 276 90 176 148Z" fill-opacity=".82"/>
+        <path d="M47 80 147 24 276 76 176 134Z" class="paper"/>
+        <path d="M47 80 147 24 276 76 176 134Z" fill-opacity=".2"/>
+        <path d="M47 66 147 10 276 62 176 120Z" class="paper"/>
+        <path d="m92 65 58-33 28 11-58 33Z" fill-opacity=".14" stroke="none"/>
+        <path d="m141 83 60-34m-47 39 60-34m-47 39 37-21" stroke-linecap="round"/>
+      </g>
+      <path d="M235 12q0 16 16 16-16 0-16 16 0-16-16-16 16 0 16-16M72 119q0 10 10 10-10 0-10 10 0-10-10-10 10 0 10-10"/>
+      {% else %}
+      <circle cx="203" cy="66" r="34" fill-opacity=".75"/>
+      <path d="M0 113Q46 98 90 108T184 94Q258 53 320 80V160H0Z" fill-opacity=".1"/>
+      <path d="M0 91C72 71 147 152 248 105Q288 88 320 89V160H0Z" fill-opacity=".16"/>
+      <path d="M0 134Q49 135 123 116C210 93 241 144 320 112V160H0Z" fill-opacity=".25"/>
+      <path d="M0 133Q74 112 156 138T320 125V160H0Z" fill-opacity=".5"/>
+      <path d="M111 59q7-1 10 5 2-7 9-9m-45-5q5-1 8 3 1-5 6-7" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.7"/>
+      {% endif %}
+    </svg>
     {% include "partial_home_recent.html" %}
     {% include "partial_home_groups.html" %}
   </main>

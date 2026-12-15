@@ -72,6 +72,8 @@ class SearchBuildTests(unittest.TestCase):
         page = (output / "search" / "index.html").read_text(encoding="utf-8")
         self.assertIn("본문", page)
         self.assertNotIn('id="search-data"', page)
+        home = (output / "index.html").read_text("utf-8")
+        self.assertNotIn('class="site-search"', home)
         self.assertFalse((output / "assets" / "naru-search.js").exists())
         for value in ("yes", "1", "null", "[]"):
             # YAML yes is a boolean; quote it to exercise a string value.
@@ -101,10 +103,20 @@ class SearchBuildTests(unittest.TestCase):
         self.assertEqual(before, source.read_bytes())
         search = (output / "search" / "index.html").read_text(encoding="utf-8")
         self.assertIn('/team/assets/naru-search.js?v=', search)
-        self.assertIn('href="/team/search/"', search)
         self.assertIn("https://example.com/team/search/", search)
         output = self.build("--include-drafts", "--include-future")
         self.assertEqual(len(self.entries(output)), 3)
+
+    def test_navigation_search_submits_to_site_search_from_nested_pages(self):
+        self.post()
+        output = self.build("--base-url", "/team")
+        for folder in (output, output / "posts", output / "posts" / "example"):
+            with self.subTest(folder=folder):
+                html = (folder / "index.html").read_text("utf-8")
+                nav = html.split("<nav", 1)[1].split("</nav>", 1)[0]
+                self.assertIn('action="/team/search/" method="get"', nav)
+                self.assertIn('type="search" name="q"', nav)
+                self.assertIn('type="submit"', nav)
 
     def test_search_data_escapes_script_terminator_and_title(self):
         title = '</script><script>alert("title")</script>'
@@ -276,6 +288,14 @@ assert.equal(nodes['search-results'].children[0].children[0].textContent, '작�
 nodes['search-query'].value = '없는검색어';
 nodes['search-form'].handlers.submit({preventDefault(){}});
 assert.match(nodes['search-status'].textContent, /검색 결과가 없/);
+root.location = {search: '?' + new URLSearchParams({q: '작업 계획'})};
+initializeSearch(root);
+assert.equal(nodes['search-query'].value, '작업 계획');
+assert.equal(nodes['search-results'].children[0].children[0].href, '/a/');
+root.location.search = '?q=Git%2B%26';
+initializeSearch(root);
+assert.equal(nodes['search-query'].value, 'Git+&');
+assert.equal(nodes['search-results'].children.length, 0);
 for (const bad of ['{broken', '{}', '[null]', '[{"title":1}]']) {
   nodes['search-data'].textContent = bad;
   initializeSearch(root);

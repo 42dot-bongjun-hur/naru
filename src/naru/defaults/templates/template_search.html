@@ -5,16 +5,16 @@
   <link rel="stylesheet" href="{{ search_style }}">
   <script type="module" src="{{ search_script }}"></script>
 </head>
-<body>
+<body class="search-page">
   {{ NAV_HTML }}
   <main>
     <article>
       <h1>문서 검색</h1>
       <p id="search-help">제목과 본문에서 입력한 문자열이 포함된 문서를 찾습니다.</p>
-      <form role="search" id="search-form">
+      <form role="search" id="search-form" action="{{ archive_url('search') }}" method="get">
         <label for="search-query">검색어</label>
         <div class="search-controls">
-          <input id="search-query" type="search" aria-describedby="search-help" autocomplete="off">
+          <input id="search-query" name="q" type="search" aria-describedby="search-help" autocomplete="off">
           <button type="submit">검색</button>
         </div>
       </form>

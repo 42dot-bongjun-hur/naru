@@ -121,6 +121,17 @@ Markdown 자체의 변환은 Markdown 확장이 담당하며, RSS·sitemap은 �
 검색 전용 CSS와 JavaScript는 검색 화면에서만 불러오므로 기존 head와 문서 템플릿을
 수정할 필요가 없습니다. 메뉴를 덮어썼다면 `archive_url('search')`로 검색에 연결할 수
 있으며 `site.search`로 활성화 여부를 확인합니다.
+상단 검색창을 직접 만들 때는 다음과 같이 기본 검색 페이지에 `q`를 전달하세요.
+검색 페이지도 덮어썼다면 해당 템플릿에서 검색어를 읽거나 기본 검색 스크립트를 사용하세요.
+
+```jinja
+{% if site.search %}
+<form role="search" action="{{ archive_url('search') }}" method="get">
+  <input type="search" name="q" aria-label="문서 검색">
+  <button type="submit">검색</button>
+</form>
+{% endif %}
+```
 
 텍스트와 HTML 속성은 기본적으로 자동 이스케이프됩니다. `HEAD_HTML`,
 `CONTENT_HTML`, `INTRO_GUIDE_HTML` 등 Naru가 만든 HTML 조각은 그대로 삽입됩니다.

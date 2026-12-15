@@ -1,8 +1,9 @@
 # Casper-inspired Naru Journal
 
 [Ghost의 Casper](https://github.com/TryGhost/Casper)를 시각적 참고로 삼아
-Naru용으로 새로 작성한 예제입니다. 큰 마스트헤드, 이미지 중심 글 목록,
-절제된 메타데이터와 읽기 본문을 보여줍니다. 공식 Casper의 소스 코드를
+Naru용으로 새로 작성한 예제입니다. 세리프체 제목과 사진 중심의 글 목록을 사용합니다.
+첫 글의 대표 사진과 소개는 넓은 화면에서 나란히, 좁은 화면에서 위아래로 배치합니다.
+공식 Casper의 소스 코드를
 복사하거나 Ghost Handlebars 템플릿을 이식한 테마는 아닙니다.
 
 ## 실행
