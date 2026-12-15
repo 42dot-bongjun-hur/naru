@@ -33,7 +33,7 @@ Naru는 한글 콘텐츠 작성에 익숙한 사용자를 위한 간단한 Pytho
   콘텐츠 목록, 카테고리별 목록에 함께 표시
 - 카테고리·태그 아카이브, RSS, sitemap, robots.txt 생성
 - 정적 파일과 글에 첨부한 이미지 복사
-- 예제 사이트의 GitHub Actions → Pages 자동 배포
+- 사이트 저장소에서 호출하는 GitHub Pages 배포용 재사용 워크플로와 예제 사이트 자동 배포
 
 ## 어떤 사이트를 만들 수 있나요?
 
@@ -51,13 +51,14 @@ Naru는 콘텐츠를 Markdown으로 작성하고, 배포할 수 있는 정적 HT
 front matter에 `layout: catalog`를 지정하고, 같은 폴더의 `.sites.yml`에
 링크 목록을 작성합니다.
 생성물은 GitHub Pages 등 정적 호스팅에 배포할 수 있으며, 이 저장소의 예제는
-`naru.devbj.com`으로 자동 배포하도록 구성되어 있습니다.
+`naru.devbj.com`으로 자동 배포하도록 구성되어 있습니다. 자신의 사이트 저장소는
+[GitHub Pages 배포 가이드](docs/github-pages.md)의 재사용 워크플로로 배포할 수 있습니다.
 
 ## 프로젝트 구조
 
 ```text
 naru/
-├── .github/workflows/            # CI 및 예제 사이트 배포
+├── .github/workflows/            # CI, Pages 재사용 워크플로와 예제 사이트 배포
 ├── docs/                       # 설계 및 사용자 문서
 ├── examples/basic-site/        # 사이트 설정과 콘텐츠 예시
 ├── src/naru/                   # 설치 가능한 Python 패키지와 CLI
@@ -193,7 +194,12 @@ Naru를 저장소 소스에서 설치해 사이트를 빌드하고 GitHub Pages�
 `main`에 push하면 `https://naru.devbj.com`에 자동 배포됩니다.
 `naru.devbj.com`은 이 데모 전용이므로 다른 사이트 설정에 복사해 사용하지 마세요.
 
-예제 배포 워크플로는 `actions/configure-pages`의 `origin`과 `base_path`를
+빌드와 배포는 사이트 저장소에서도 호출할 수 있는
+[재사용 워크플로](.github/workflows/pages.yml)가 수행합니다. 포크에서는 기본적으로
+배포를 건너뛰며, 포크의 GitHub Pages로 변경을 미리보는 방법은
+[포크에서 미리보기](docs/github-pages.md#포크에서-미리보기)를 참고하세요.
+
+배포 워크플로는 `actions/configure-pages`의 `origin`과 `base_path`를
 각각 `naru build --site-origin`과 `--base-url`에 전달합니다. GitHub Pages의
 사용자 지정 도메인이나 프로젝트 경로를 빌드에 반영하며, 전달한 값은
 `naru.yml`의 값을 덮어쓰고 동일하게 검증합니다. 이 액션에는 `pages: read`
