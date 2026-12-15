@@ -1,0 +1,101 @@
+name: Naru GitHub Pages
+
+# Reusable workflow: builds a Naru site with the caller's GitHub Pages address
+# and deploys it. See docs/github-pages.md for the caller example.
+on:
+  workflow_call:
+    inputs:
+      site-root:
+        description: Directory containing naru.yml, relative to the repository root.
+        type: string
+        default: "."
+      naru-package:
+        description: pip requirement used to install Naru, for example naru-sitegen==0.2.1.
+        type: string
+        default: naru-sitegen
+      python-version:
+        description: Python version used for the build.
+        type: string
+        default: "3.11"
+    outputs:
+      page-url:
+        description: URL of the deployed site.
+        value: ${{ jobs.deploy.outputs.page-url }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the Naru site directory
+        id: site
+        env:
+          SITE_ROOT: ${{ inputs.site-root }}
+        run: |
+          root="${SITE_ROOT:-.}"
+          while [ "${#root}" -gt 1 ] && [ "${root%/}" != "$root" ]; do
+            root="${root%/}"
+          done
+          case "/$root/" in
+            //*|*/../*)
+              echo "::error title=Naru site-root::'$SITE_ROOT'은 저장소 안의 상대 경로여야 합니다."
+              exit 1
+              ;;
+          esac
+          if [ ! -d "$root" ]; then
+            echo "::error title=Naru site-root::'$root' 폴더가 저장소에 없습니다."
+            exit 1
+          fi
+          workspace="$(realpath "$GITHUB_WORKSPACE")"
+          resolved="$(realpath "$root")"
+          if [ "$resolved" != "$workspace" ] && [ "${resolved#"$workspace"/}" = "$resolved" ]; then
+            echo "::error title=Naru site-root::'$SITE_ROOT'이 저장소 밖을 가리킵니다."
+            exit 1
+          fi
+          if [ ! -f "$root/naru.yml" ]; then
+            echo "::error title=Naru site-root::'$root/naru.yml'이 없습니다. naru.yml이 있는 폴더를 지정하세요."
+            exit 1
+          fi
+          echo "path=$root" >> "$GITHUB_OUTPUT"
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ inputs.python-version }}
+      - name: Install Naru
+        env:
+          NARU_PACKAGE: ${{ inputs.naru-package }}
+        run: python -m pip install "$NARU_PACKAGE"
+      - name: Build the site
+        run: >-
+          python -m naru build --site-root "$SITE_ROOT" --output _site
+          --site-origin "$PAGES_ORIGIN" --base-url "$PAGES_BASE_PATH"
+        env:
+          SITE_ROOT: ${{ steps.site.outputs.path }}
+          PAGES_ORIGIN: ${{ steps.pages.outputs.origin }}
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ steps.site.outputs.path }}/_site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page-url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

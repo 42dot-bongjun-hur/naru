@@ -24,6 +24,7 @@ macOS와 Linux에서는 `source .venv/bin/activate`로 활성화합니다.
 | 콘텐츠, Markdown, 카탈로그 | [로더](src/naru/engine/loader.py), [메타데이터](src/naru/engine/metadata.py) | [Markdown 테스트](tests/test_markdown.py), [Markdown 가이드](docs/markdown.md), [카탈로그 가이드](docs/catalogs.md) |
 | URL, 출력 파일, RSS와 sitemap | [빌드 엔진](src/naru/engine/build.py), [라우팅](src/naru/engine/routes.py), [SEO](src/naru/engine/seo.py) | [빌드 테스트](tests/test_build_config.py), [아키텍처](docs/architecture.md) |
 | 템플릿과 테마 | [템플릿 엔진](src/naru/engine/templates.py), [기본 리소스](src/naru/defaults/), [테마 설정](src/naru/theme.py) | [템플릿 계약](docs/templates.md), [테마 가이드](docs/themes.md) |
+| GitHub Pages 배포 | [재사용 워크플로](.github/workflows/pages.yml), [예제 배포](.github/workflows/deploy-example.yml) | [GitHub Pages 배포 가이드](docs/github-pages.md) |
 
 ## 검증
 
@@ -44,6 +45,10 @@ HTML, 테마 또는 경로를 바꿨다면 관련 예제도 빌드하고 결과�
 python -m naru build --site-root examples/basic-site --output _site/basic --site-origin https://example.com
 python -m naru build --site-root examples/casper-site --output _site/casper --site-origin https://example.com
 ```
+
+배포된 화면이나 `/naru/` 같은 하위 경로 동작을 확인하려면 포크의 GitHub Pages로
+미리볼 수 있습니다. 포크에서는 기본적으로 배포를 건너뛰므로
+[포크에서 미리보기](docs/github-pages.md#포크에서-미리보기)의 설정을 먼저 하세요.
 
 ## PR 절차
 
